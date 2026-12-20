@@ -15,9 +15,31 @@
 | Tool | Purpose | Version |
 |------|---------|---------|
 | Laravel | PHP framework | 13.x |
-| PHP | Runtime | ^8.3 |
-| Sanctum | API authentication | Latest |
+| PHP | Runtime | ^8.3 (8.3.30 installed) |
+| Composer | Dependency manager | 2.11.4 (at E:\composer) |
+| Sanctum | API authentication | Latest (not yet installed) |
 | Eloquent | ORM | Built-in |
+
+### Backend Setup Status (as of Dec 20, 2026)
+- `composer install` completed — `vendor/` directory exists
+- `php artisan key:generate` — APP_KEY generated
+- `php artisan migrate --seed --force` — 3 migrations ran (users, cache, jobs)
+- `php artisan serve` — running on http://127.0.0.1:8000 (HTTP 200 verified)
+- Composer binary: `E:\composer\composer.phar`
+- **Database: MySQL**
+
+### MySQL Configuration
+Update `.env` in `backend/`:
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=client_project_portal
+DB_USERNAME=your_username
+DB_PASSWORD=your_password
+```
+
+Then run: `php artisan migrate --force`
 
 ## Framer Motion Usage Notes
 - Use `motion` components for animated elements.

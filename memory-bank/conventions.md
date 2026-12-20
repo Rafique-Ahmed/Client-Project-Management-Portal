@@ -12,6 +12,11 @@
 | Types / Interfaces | PascalCase | `Project`, `Client`, `ApiResponse<T>` |
 | Animation variants | camelCase | `pageVariants`, `listItemVariants` |
 | Toast options | camelCase | `toastSuccessOptions`, `toastErrorConfig` |
+| **Laravel Controllers** | StudlyCase + `Controller` | `ClientController`, `ProjectController` |
+| **Laravel Models** | StudlyCase singular | `Client`, `Project`, `Task` |
+| **Laravel Migrations** | timestamp + snake_case | `2026_12_20_000000_create_clients_table.php` |
+| **Laravel Form Requests** | StudlyCase + `Request` | `StoreClientRequest`, `UpdateClientRequest` |
+| **Laravel Resources** | StudlyCase + `Resource` | `ClientResource`, `ProjectResource` |
 
 ## 2. Framer Motion Conventions
 - All animation variants exported from `src/constants/animations.ts`.
@@ -82,3 +87,36 @@ Example: `feat(frontend): add project list with framer motion animations`
 - Toast on every minor state change.
 - Stack more than 4–5 visible toasts at once.
 - Use toasts for critical errors requiring user action (use modals/inline errors instead).
+## 11. Database (MySQL) Conventions
+
+### Table Naming
+- Tables use snake_case plural: `clients`, `projects`, `tasks`, `users`
+
+### Column Naming
+- Primary key: `id` (unsigned auto-increment)
+- Timestamps: `created_at`, `updated_at` (auto-managed by Eloquent)
+- Foreign keys: `_id` suffix (e.g., `client_id`, `project_id`)
+
+### Eloquent Models
+- Use `$fillable` to specify mass-assignable attributes
+- Add `HasApiTokens` trait for Sanctum authentication
+- Define relationships (`hasMany`, `belongsTo`, `hasOne`) for eager loading
+
+### Migrations
+- Naming: `Y_m_d_His_create_<table_snake_case>_table.php`
+- Always include `up()` and `down()` methods
+- Run `php artisan migrate --force` to apply all pending migrations
+
+### Eloquent Usage
+- Never use `DB::select()` with string interpolation — use bindings
+- Always eager load relationships with `->with(['relation'])`
+- Always control exposed fields via Resource classes — never return raw Eloquent models
+
+### Environment Configuration
+- Update `.env` with MySQL credentials
+- Use `DB_CONNECTION=mysql` in Laravel `.env`
+- Set `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`
+
+### Seeders
+- Use Laravel factories for test data: `User::factory()->create()`
+- Run `php artisan db:seed` to seed the database
