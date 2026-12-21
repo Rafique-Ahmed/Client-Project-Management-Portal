@@ -31,8 +31,8 @@ export const scaleIn: Variants = {
 // ─── Stagger Children (lists) ───────────────────────────────────────
 export const staggerContainer: Variants = {
   animate: {
-  transition: { staggerChildren: 0.08, staggerDirection: 0 },
-  };
+  transition: { staggerChildren: 0.08, staggerDirection: 1 },
+  },
 };
 
 export const listItem: Variants = {

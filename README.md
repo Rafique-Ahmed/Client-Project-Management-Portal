@@ -38,7 +38,7 @@ cd backend
 composer install
 cp .env.example .env
 php artisan key:generate
-php artisan migrate --seed
+php artisan migrate --force
 php artisan serve
 ```
 
@@ -54,6 +54,55 @@ php artisan serve
    DB_PASSWORD=your_password
    ```
 3. Run migrations: `php artisan migrate --force`
+
+**Laravel Sanctum Setup (API Authentication):**
+1. Install Sanctum:
+   ```bash
+   composer require laravel/sanctum
+   ```
+2. Publish Sanctum configuration:
+   ```bash
+   php artisan vendor:publish --provider="Laravel\Sanctum\SanctumServiceProvider"
+   ```
+3. Run migrations to create personal access tokens table:
+   ```bash
+   php artisan migrate
+   ```
+4. Add `HasApiTokens` trait to your `User` model:
+   ```php
+   use Laravel\Sanctum\HasApiTokens;
+   
+   class User extends Authenticatable
+   {
+       use HasApiTokens, HasFactory, Notifiable;
+   }
+   ```
+5. Add Sanctum middleware to `app/Http/Kernel.php` if needed
+6. Add to `.env`:
+   ```
+   SANCTUM_STATEFUL_DOMAINS=localhost:3000
+   SESSION_DRIVER=cookie
+   SESSION_DOMAIN=localhost
+   ```
+
+### Laravel OpenAPI Documentation (Scramble):
+1. Install Scramble:
+   ```bash
+   composer require dedoc/scramble
+   ```
+2. Access OpenAPI docs:
+   ```
+   http://127.0.0.1:8000/docs/api
+   ```
+3. Optional - Publish config:
+   ```bash
+   php artisan vendor:publish --tag=scramble-config
+   ```
+
+### Seed Sample Data:
+```bash
+php artisan db:seed --class=SampleDataSeeder
+```
 
 ### Frontend (Next.js)
 ```bash
