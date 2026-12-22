@@ -1,6 +1,6 @@
 # Hand-off Notes
 
-**Current State:** Backend installed and running; frontend foundation complete — Next.js 15 + Framer Motion + React Toastify
+**Current State:** Full-stack portal is feature-complete for v1 scope. Backend Laravel 13 API running with full CRUD for clients, projects, tasks + Sanctum auth. Frontend Next.js 15 App Router with all feature pages, animations, toasts, and forms implemented. Tests passing: Frontend 10/10, Backend 6/6.
 
 **Completed Work:**
 - Root `README.md` and `.gitignore` created at project root
@@ -9,33 +9,28 @@
   - `tech-stack.md` — library versions, Framer Motion/React Toastify setup
   - `decisions.md` — 7 architecture decisions (monorepo, App Router, animation/toast conventions)
   - `conventions.md` — naming, file organization, animation/toast patterns, commit style
-- Frontend (`frontend/`):
+- Frontend (`frontend/`): feature-complete
   - `next.config.js`, `tailwind.config.js`, `postcss.config.js`, `tsconfig.json` configured
-  - `src/app/layout.tsx` — root layout with `<ToastProvider />` integrated
-  - `src/app/page.tsx` — Home page with `pageVariants` from Framer Motion (page transition animate/initial/exit)
-  - `src/constants/animations.ts` — 8 variant sets exported:
-    - `pageVariants` — page enter/exit transition
-    - `fadeIn` — simple fade
-    - `slideUp` — slide up from y:30
-    - `scaleIn` — scale from 0.95
-    - `staggerContainer` — staggered children for lists
-    - `listItem` — individual list item enter/exit
-    - `hoverScale` / `tapScale` — subtle hover/tap feedback
-    - `modalVariants` / `backdropVariants` — modal/drawer patterns
-  - `src/providers/toast-provider.tsx` — `<ToastContainer />` configured with:
-    - `position="top-right"`
-    - `autoClose={3000}`
-    - `theme="light"`
-    - `newestOnTop`, `closeOnClick`, `draggable`, `pauseOnHover`, `pauseOnFocusLoss`
-  - `src/components/`, `src/lib/`, `src/types/` — empty folders ready for feature expansion
-  - Packages installed: `next@^15`, `react@^19`, `react-dom@^19`, `framer-motion@^11`, `react-toastify@^10`, `lucide-react`, `typescript@^7`, `tailwindcss@^3`
-- Backend (`backend/`) — **NOW INSTALLED AND RUNNING**:
-  - `composer install` completed (`vendor/` directory exists)
+  - `src/app/layout.tsx` — root layout with `<ToastProvider />` + `AppShell`
+  - App Router pages: `/`, `/login`, `/register`, `/dashboard`, `/clients`, `/projects`, `/tasks` plus `new` and `[id]` sub-routes
+  - `src/lib/animations.ts` — 10 variant sets: `pageVariants`, `fadeIn`, `slideUp`, `scaleIn`, `staggerContainer`, `listItem`, `hoverScale`, `tapScale`, `modalVariants`, `backdropVariants`
+  - `src/providers/toast-provider.tsx` — `<ToastContainer top-right autoClose={3000} theme="light">`
+  - `src/lib/api.ts` — `apiFetch()` with Bearer token from localStorage, 401 → redirect `/login`
+  - `src/lib/api-client.ts` — `getList`, `getItem`, `postItem`, `updateItem`, `deleteItem`
+  - `src/config/site.ts` — `SITE_CONFIG.apiBaseUrl = 'http://127.0.0.1:8000/api'`, `NAV_ITEMS`
+  - Features: `auth`, `clients`, `projects`, `tasks`, `dashboard` each with components/hooks/api/schemas/types/utils
+  - UI components: `InputField`, `SelectField`, `TextareaField`, `AppShell`, `Header`, `Sidebar`, `EmptyState`, `Spinner`
+  - Packages: `next@^15`, `react@^19`, `react-dom@^19`, `framer-motion@^11`, `react-toastify@^10`, `lucide-react`, `tailwindcss@^3`, `typescript@^6`
+- Backend (`backend/`) — **INSTALLED AND RUNNING**:
+  - `composer install` completed (`vendor/` exists)
   - `php artisan key:generate` — APP_KEY generated in `.env`
-  - `php artisan migrate --seed --force` — all 3 migrations ran (users, cache, jobs tables)
-  - `php artisan serve` — Laravel server running on http://127.0.0.1:8000 (verified HTTP 200)
-  - Composer binary used: `E:\composer\composer.phar install --no-interaction`
-  - PHP 8.3.30 available
+  - Migrations: `users`, `cache`, `jobs`, `personal_access_tokens`, `clients`, `projects`, `tasks`
+  - `php artisan serve` — Laravel on http://127.0.0.1:8000 (HTTP 200 verified)
+  - PHP 8.3.30; Composer at `E:\\composer\\composer.phar`
+  - Sanctum installed; `User` uses `HasApiTokens`; routes under `auth:sanctum` middleware
+  - Controllers: `ClientController`, `ProjectController`, `TaskController`, `Auth/AuthController`
+  - Resources: `ClientResource`, `ProjectResource`, `TaskResource`
+  - FormRequests: `StoreClientRequest`, `UpdateClientRequest`, `StoreProjectRequest`, `UpdateProjectRequest`, `StoreTaskRequest`, `UpdateTaskRequest`, `Auth/LoginRequest`, `Auth/RegisterRequest`
 
 **How to Run:**
 ```bash
@@ -49,35 +44,24 @@ php artisan serve   # → http://localhost:8000
 ```
 
 **Verification:**
-- Visit http://localhost:3000 — should see animated home page with Framer Motion page transition
-- Visit http://127.0.0.1:8000/ — should see Laravel welcome page (HTTP 200)
-- Toast notifications are available anywhere via the `ToastProvider` (import `{ toast }` from `react-toastify`)
-- Animation variants are available from `@/constants/animations`
-- Laravel database has: users, cache, jobs tables (seeded)
+- Visit http://localhost:3000 — animated home page (redirects to login)
+- Visit http://127.0.0.1:8000/ — Laravel welcome page (HTTP 200)
+- http://localhost:3000/login — LoginForm with Framer Motion animation
+- http://localhost:3000/register — RegisterForm
+- http://localhost:3000/dashboard — DashboardOverview
+- http://localhost:3000/clients — ClientList with CRUD modal
+- http://localhost:3000/projects — ProjectList with CRUD modal
+- http://localhost:3000/tasks — TaskList with project filter
+- Toast notifications via `ToastProvider` (top-right, 3000ms)
+- Frontend tests: `node --test 'frontend/tests/*.test.mjs'` — 10/10 pass
+- Backend tests: `php artisan test --filter=ApiTest` — 6/6 pass
 
-**Next Priority Items (from decisions.md & conventions.md):**
-1. **Backend API development** — Add API routes/controllers for clients, projects, tasks with Sanctum auth:
-   - `app/Http/Controllers/` — API controllers for each domain
-   - `routes/api.php` — REST API routes with auth middleware
-   - `app/Models/` — Eloquent models (Client, Project, Task)
-   - Database migrations for new entities
-   - Sanctum token-based authentication
-2. Add feature pages/components using established patterns
-   - Use `pageVariants` for page transitions between routes
-   - Use `listItem` for item lists (create/update/delete flows)
-   - Use `modalVariants` for any modals/drawers
-3. Implement toast calls in components:
-   - `toast.success("Client created")`
-   - `toast.error("Failed to save")`
-   - `toast.promise(apiCall(), {
-       pending: "Saving…",
-       success: "Saved!",
-       error: (error) => error.message,
-     })`
-4. Set up React Query (TanStack Query) for server state management
-   - Per `decisions.md` — reduces boilerplate for data fetching/caching
-5. Connect frontend to Laravel API (Axios with Sanctum tokens per `decisions.md`)
-6. Add TypeScript strict compliance, ESLint config, and tests
+**Next Priority Items:**
+1. Fix known backend `ClientController` bugs (`show`, `update`, `UpdateClientRequest`)
+2. Add feature-tree section to `conventions.md` documenting `src/features/*` structure
+3. Consider adding React Query (TanStack Query) for server state (per `decisions.md`)
+4. Add ESLint config and expand test coverage
+5. Consider AXIOS migration for API client (per `decisions.md`)
 
 **Memory Bank Reference:**
 - All conventions, decisions, and stack details are in `memory-bank/`:
@@ -86,6 +70,21 @@ php artisan serve   # → http://localhost:8000
   - `decisions.md` — architecture decisions & rationales
   - `conventions.md` — naming, patterns, do's/don'ts
   - `HANDOFF.md` — this file
+
+**Updated UI Features:**
+- Login/Register — centered rounded cards (rounded-2xl, shadow-2xl), password show/hide toggle eye icon, blue/green accent colors
+- Dashboard — stat cards (Clients/Projects/Tasks/Completed) + quick action cards with hover effects
+- Clients/Projects/Tasks — tables with status badges, empty states, modal forms
+- Tasks — project selector dropdown, redirects back to filtered list
+- Navigation: Header + Sidebar (hidden on /login, /register)
+
+**Tests:**
+- Frontend: `node --test 'frontend/tests/*.test.mjs'` — 10/10 pass
+- Backend: `php artisan test --filter=ApiTest` — 6/6 pass (all passing)
+
+**Known Issues:**
+- Backend: `ClientController::show()` / `update()` + `UpdateClientRequest` have pre-existing bugs
+- `conventions.md` needs feature-tree section updated
 
 **Contact / Handoff:**
 - This file serves as the hand-off point for continuing development

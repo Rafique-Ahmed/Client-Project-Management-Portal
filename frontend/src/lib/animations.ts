@@ -1,4 +1,4 @@
-import type { Variants } from "framer-motion";
+import type { Variants } from 'framer-motion';
 
 // ─── Page Transitions ───────────────────────────────────────────────
 export const pageVariants: Variants = {
@@ -24,14 +24,14 @@ export const slideUp: Variants = {
 // ─── Scale In ───────────────────────────────────────────────────────
 export const scaleIn: Variants = {
   initial: { scale: 0.95, opacity: 0 },
-  animate: { scale: 1, opacity: 1, transition: { duration: 0.3, ease: "easeOut" } },
+  animate: { scale: 1, opacity: 1, transition: { duration: 0.3, ease: 'easeOut' } },
   exit: { scale: 0.95, opacity: 0, transition: { duration: 0.2 } },
 };
 
 // ─── Stagger Children (lists) ───────────────────────────────────────
 export const staggerContainer: Variants = {
   animate: {
-  transition: { staggerChildren: 0.08, staggerDirection: 1 },
+    transition: { staggerChildren: 0.08, staggerDirection: 1 },
   },
 };
 
@@ -57,4 +57,3 @@ export const backdropVariants: Variants = {
   animate: { opacity: 1, transition: { duration: 0.2 } },
   exit: { opacity: 0, transition: { duration: 0.15 } },
 };
-

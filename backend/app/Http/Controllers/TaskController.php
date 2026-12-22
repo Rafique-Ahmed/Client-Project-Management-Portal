@@ -35,7 +35,8 @@ class TaskController extends Controller
         $task = Task::with('project')->findOrFail($id);
 
         return (new TaskResource($task))
-            ->additional(['status' => 'success']);
+            ->additional(['status' => 'success'])
+            ->response();
     }
 
     public function update(UpdateTaskRequest $request, string $id): JsonResponse
@@ -44,7 +45,8 @@ class TaskController extends Controller
         $task->update($request->validated());
 
         return (new TaskResource($task))
-            ->additional(['status' => 'success']);
+            ->additional(['status' => 'success'])
+            ->response();
     }
 
     public function destroy(string $id): JsonResponse

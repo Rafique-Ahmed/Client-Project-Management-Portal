@@ -36,7 +36,8 @@ class ProjectController extends Controller
         $project = Project::with('client', 'tasks')->findOrFail($id);
 
         return (new ProjectResource($project))
-            ->additional(['status' => 'success']);
+            ->additional(['status' => 'success'])
+            ->response();
     }
 
     public function update(UpdateProjectRequest $request, string $id): JsonResponse
@@ -45,7 +46,8 @@ class ProjectController extends Controller
         $project->update($request->validated());
 
         return (new ProjectResource($project))
-            ->additional(['status' => 'success']);
+            ->additional(['status' => 'success'])
+            ->response();
     }
 
     public function destroy(string $id): JsonResponse

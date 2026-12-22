@@ -40,5 +40,3 @@ export default function TextareaField({
     </div>
   );
 }
-
-export default TextareaField;

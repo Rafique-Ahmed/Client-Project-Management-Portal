@@ -43,5 +43,3 @@ export default function SelectField({
     </div>
   );
 }
-
-export default SelectField;

@@ -11,6 +11,10 @@ class ProjectResource extends JsonResource
     {
         return [
             'id' => $this->id,
+            'client' => [
+                'id' => $this->client->id,
+                'name' => $this->client->name,
+            ],
             'client_id' => $this->client_id,
             'name' => $this->name,
             'description' => $this->description,

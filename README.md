@@ -8,6 +8,27 @@ A full-stack Client & Project Management Portal built with a **Laravel 13** back
 CLIENT & PROJECT MANAGEMENT PORTAL/
 ├── backend/              # Laravel 13 API
 ├── frontend/             # Next.js (App Router) + Framer Motion + React Toastify
+│   ├── src/
+│   │   ├── app/                    # Next.js App Router pages only
+│   │   ├── components/
+│   │   │   ├── ui/                 # Shared primitives (InputField, SelectField, TextareaField)
+│   │   │   ├── layout/             # Header, Sidebar, AppShell
+│   │   │   └── feedback/           # Spinner, EmptyState
+│   │   ├── features/
+│   │   │   ├── clients/            # Client management feature
+│   │   │   ├── projects/           # Project management feature
+│   │   │   ├── tasks/              # Task management feature
+│   │   │   ├── auth/               # Authentication feature
+│   │   │   └── dashboard/          # Dashboard feature
+│   │   ├── hooks/                  # Shared hooks (useClients, useProjects)
+│   │   ├── lib/                    # Utilities (api-client, cn, animations)
+│   │   ├── types/                  # Global types
+│   │   ├── config/                 # Site config, nav config
+│   │   ├── providers/              # React providers (ToastProvider)
+│   │   └── styles/                 # Global CSS
+│   ├── public/
+│   ├── tests/                      # Frontend unit tests
+│   └── package.json
 ├── memory-bank/          # Project context, decisions, and conventions
 ├── README.md             # This file
 └── .gitignore            # Global ignore rules
@@ -113,7 +134,14 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) to view the frontend.
 
-## 🧠 Memory Bank
+## 🎨 UI Features
+
+- **Login/Register** — Centered rounded cards (rounded-2xl, shadow-2xl), password show/hide toggle eye icon, blue/green accent colors
+- **Dashboard** — Stat cards (Clients/Projects/Tasks/Completed) + quick action cards with hover effects
+- **Clients/Projects/Tasks** — Tables with status badges, empty states, modal forms
+- **Tasks** — Project selector dropdown, redirects back to filtered list
+- **Navigation** — Header + Sidebar (hidden on /login, /register)
+
 
 The `memory-bank/` directory contains persistent project context used across development sessions:
 

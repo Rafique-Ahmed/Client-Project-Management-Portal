@@ -1,4 +1,4 @@
-import { toast } from "react-toastify";
+import { SITE_CONFIG } from '@/config/site';
 
 export const apiFetch = async (url: string, options: RequestInit = {}) => {
   const token = localStorage.getItem("token");
@@ -6,10 +6,10 @@ export const apiFetch = async (url: string, options: RequestInit = {}) => {
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
     ...(token ? { Authorization: `Bearer ${token}` } : {}),
-    ...options.headers,
+    ...(options.headers as Record<string, string> | undefined),
   };
 
-  const response = await fetch(`http://127.0.0.1:8000/api${url}`, {
+  const response = await fetch(`${SITE_CONFIG.apiBaseUrl}${url}`, {
     ...options,
     headers,
   });

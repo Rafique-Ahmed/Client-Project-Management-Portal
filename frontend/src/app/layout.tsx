@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import "./globals.css";
+import "./../styles/globals.css";
 import { ToastProvider } from "@/providers/toast-provider";
+import { AppShell } from "@/components/layout/AppShell";
 
 export const metadata: Metadata = {
   title: "Client & Project Management Portal",
@@ -15,7 +16,7 @@ export default function RootLayout({
   return (
 <html lang="en">
   <body className="antialiased">
-<ToastProvider>{children}</ToastProvider>
+<ToastProvider><AppShell>{children}</AppShell></ToastProvider>
   </body>
 </html>
   );

@@ -13,7 +13,7 @@ class UpdateClientRequest extends FormRequest
 
     public function rules(): array
     {
-        $clientId = $this->route('client')?->id;
+        $clientId = $this->route('id');
 
         return [
             'name' => ['sometimes', 'required', 'string', 'max:255'],

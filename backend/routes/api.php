@@ -18,5 +18,5 @@ Route::middleware('auth:sanctum')->group(function () {
     
     Route::apiResource('clients', ClientController::class);
     Route::apiResource('projects', ProjectController::class);
-    Route::apiResource('projects.tasks', TaskController::class)->except(['index']);
+    Route::apiResource('projects.tasks', TaskController::class)->only(['index', 'store', 'show', 'update', 'destroy']);
 });

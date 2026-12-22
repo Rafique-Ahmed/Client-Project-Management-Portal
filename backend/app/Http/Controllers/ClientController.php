@@ -35,7 +35,8 @@ class ClientController extends Controller
         $client = Client::withCount('projects')->findOrFail($id);
 
         return (new ClientResource($client))
-            ->additional(['status' => 'success']);
+            ->additional(['status' => 'success'])
+            ->response();
     }
 
     public function update(UpdateClientRequest $request, string $id): JsonResponse
@@ -44,7 +45,8 @@ class ClientController extends Controller
         $client->update($request->validated());
 
         return (new ClientResource($client))
-            ->additional(['status' => 'success']);
+            ->additional(['status' => 'success'])
+            ->response();
     }
 
     public function destroy(string $id): JsonResponse
