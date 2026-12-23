@@ -3,9 +3,9 @@
 ## Frontend (Next.js)
 | Tool | Purpose | Version (target) |
 |------|---------|------------------|
-| Next.js | App Router, SSR/SSG, API routes | ^14 or ^15 |
-| React | UI library | ^18 or ^19 |
-| TypeScript | Type safety | ^5 |
+| Next.js | App Router, SSR/SSG, API routes | ^15 |
+| React | UI library | ^19 |
+| TypeScript | Type safety | ^6 |
 | Tailwind CSS | Utility-first styling | ^3 |
 | Framer Motion | Animations, gestures, layout | ^10 or ^11 |
 | React Toastify | Toast notifications | ^10 |
@@ -17,13 +17,14 @@
 | Laravel | PHP framework | 13.x |
 | PHP | Runtime | ^8.3 (8.3.30 installed) |
 | Composer | Dependency manager | 2.11.4 (at E:\composer) |
-| Sanctum | API authentication | Latest (not yet installed) |
+| Sanctum | API authentication | Installed (personal_access_tokens table) |
+| Scramble | OpenAPI documentation (auto-generated) | 0.13.55 (dedoc/scramble) |
 | Eloquent | ORM | Built-in |
 
 ### Backend Setup Status (as of Dec 20, 2026)
 - `composer install` completed — `vendor/` directory exists
 - `php artisan key:generate` — APP_KEY generated
-- `php artisan migrate --seed --force` — 3 migrations ran (users, cache, jobs)
+- `php artisan migrate --seed --force` — 7 migrations ran (users, cache, jobs, personal_access_tokens, clients, projects, tasks)
 - `php artisan serve` — running on http://127.0.0.1:8000 (HTTP 200 verified)
 - Composer binary: `E:\composer\composer.phar`
 - **Database: MySQL**
@@ -46,7 +47,7 @@ Then run: `php artisan migrate --force`
 - Define `variants` objects for enter/exit/stagger animations.
 - Wrap conditional content with `AnimatePresence` for exit animations.
 - Use `layoutId` for shared layout animations between pages.
-- Keep animation constants in `frontend/src/constants/animations.ts` (or similar).
+- Keep animation constants in `frontend/src/lib/animations.ts` (exports `pageVariants`, `fadeIn`, `slideUp`, `scaleIn`, `staggerContainer`, `listItem`, `hoverScale`, `tapScale`, `modalVariants`, `backdropVariants`).
 
 ## React Toastify Usage Notes
 - Add `<ToastContainer />` once in the root layout or `providers.tsx`.
@@ -59,16 +60,24 @@ Then run: `php artisan migrate --force`
 ```
 frontend/
 ├── src/
-│   ├── app/              # Next.js App Router
-│   ├── components/       # Shared UI components
-│   ├── features/         # Feature-based modules (clients, projects, tasks)
-│   ├── hooks/            # Custom React hooks
-│   ├── lib/              # Third-party client instances (axios, toast config)
-│   ├── constants/        # Animation variants, toast options
-│   ├── types/            # TypeScript interfaces
-│   └── providers/        # React providers (ToastContainer, etc.)
+│   ├── app/              # Next.js App Router (pages + new/[id] routes)
+│   ├── components/       # Shared UI components (ui/, layout/, feedback/)
+│   ├── features/         # Feature modules: auth, clients, projects, tasks, dashboard
+│   │   └── <feature>/
+│   │       ├── components/  # Feature UI
+│   │       ├── hooks/       # useX + useXMutation
+│   │       ├── api/         # data access (XApi.ts)
+│   │       ├── schemas/     # hand-written validation (Zod not installed)
+│   │       ├── types.ts     # feature types
+│   │       └── utils.ts     # status helpers, mappers
+│   ├── hooks/            # Shared hooks (useClients, useProjects) + re-export shims
+│   ├── lib/              # api.ts, api-client.ts, animations.ts, cn.ts
+│   ├── config/           # site.ts (apiBaseUrl, NAV_ITEMS)
+│   ├── providers/        # toast-provider.tsx
+│   └── styles/globals.css
 ├── public/
-├── tailwind.config.js
+├── tests/                # node --test (*.test.mjs)
 ├── next.config.js
+├── tailwind.config.js
 └── tsconfig.json
 ```

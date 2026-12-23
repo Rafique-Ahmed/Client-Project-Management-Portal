@@ -8,11 +8,10 @@ import type { Client } from '../types';
 interface ClientTableProps {
   clients: Client[];
   onDelete: (id: number) => void;
-  editingClient: Client | null;
-  setEditingClient: (client: Client | null) => void;
+  onEdit: (client: Client) => void;
 }
 
-export function ClientTable({ clients, onDelete, editingClient, setEditingClient }: ClientTableProps) {
+export function ClientTable({ clients, onDelete, onEdit }: ClientTableProps) {
   return (
     <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
       <table className="w-full text-left">
@@ -31,8 +30,7 @@ export function ClientTable({ clients, onDelete, editingClient, setEditingClient
               key={client.id}
               client={client}
               onDelete={onDelete}
-              editingClient={editingClient}
-              setEditingClient={setEditingClient}
+              onEdit={onEdit}
             />
           ))}
         </tbody>

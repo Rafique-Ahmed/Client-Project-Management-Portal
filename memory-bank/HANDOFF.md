@@ -4,7 +4,7 @@
 
 **Completed Work:**
 - Root `README.md` and `.gitignore` created at project root
-- Memory bank established in `memory-bank/` with 4 context files:
+- Memory bank established in `memory-bank/` with 5 context files:
   - `project-context.md` — project goals, scope, stakeholders
   - `tech-stack.md` — library versions, Framer Motion/React Toastify setup
   - `decisions.md` — 7 architecture decisions (monorepo, App Router, animation/toast conventions)
@@ -26,11 +26,12 @@
   - `php artisan key:generate` — APP_KEY generated in `.env`
   - Migrations: `users`, `cache`, `jobs`, `personal_access_tokens`, `clients`, `projects`, `tasks`
   - `php artisan serve` — Laravel on http://127.0.0.1:8000 (HTTP 200 verified)
-  - PHP 8.3.30; Composer at `E:\\composer\\composer.phar`
+  - PHP 8.3.30; Composer at `E:\composer\composer.phar`
   - Sanctum installed; `User` uses `HasApiTokens`; routes under `auth:sanctum` middleware
   - Controllers: `ClientController`, `ProjectController`, `TaskController`, `Auth/AuthController`
   - Resources: `ClientResource`, `ProjectResource`, `TaskResource`
   - FormRequests: `StoreClientRequest`, `UpdateClientRequest`, `StoreProjectRequest`, `UpdateProjectRequest`, `StoreTaskRequest`, `UpdateTaskRequest`, `Auth/LoginRequest`, `Auth/RegisterRequest`
+- Scramble: OpenAPI docs at `/docs/api` with Bearer (Sanctum) security scheme; config at `config/scramble.php` (security_strategy = MiddlewareAuthSecurityStrategy)
 
 **How to Run:**
 ```bash
@@ -55,6 +56,7 @@ php artisan serve   # → http://localhost:8000
 - Toast notifications via `ToastProvider` (top-right, 3000ms)
 - Frontend tests: `node --test 'frontend/tests/*.test.mjs'` — 10/10 pass
 - Backend tests: `php artisan test --filter=ApiTest` — 6/6 pass
+- Scramble docs: http://127.0.0.1:8000/docs/api (bearer security scheme configured)
 
 **Next Priority Items:**
 1. Fix known backend `ClientController` bugs (`show`, `update`, `UpdateClientRequest`)
@@ -77,10 +79,6 @@ php artisan serve   # → http://localhost:8000
 - Clients/Projects/Tasks — tables with status badges, empty states, modal forms
 - Tasks — project selector dropdown, redirects back to filtered list
 - Navigation: Header + Sidebar (hidden on /login, /register)
-
-**Tests:**
-- Frontend: `node --test 'frontend/tests/*.test.mjs'` — 10/10 pass
-- Backend: `php artisan test --filter=ApiTest` — 6/6 pass (all passing)
 
 **Known Issues:**
 - Backend: `ClientController::show()` / `update()` + `UpdateClientRequest` have pre-existing bugs

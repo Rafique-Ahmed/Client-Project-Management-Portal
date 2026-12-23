@@ -87,7 +87,7 @@ Example: `feat(frontend): add project list with framer motion animations`
 - Toast on every minor state change.
 - Stack more than 4–5 visible toasts at once.
 - Use toasts for critical errors requiring user action (use modals/inline errors instead).
-## 11. Database (MySQL) Conventions
+## 10. Database (MySQL) Conventions
 
 ### Table Naming
 - Tables use snake_case plural: `clients`, `projects`, `tasks`, `users`

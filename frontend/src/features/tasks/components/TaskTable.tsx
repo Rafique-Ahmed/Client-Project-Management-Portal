@@ -6,9 +6,10 @@ import type { Task } from '../types';
 interface TaskTableProps {
   tasks: Task[];
   onDelete: (id: number) => void;
+  onEdit: (task: Task) => void;
 }
 
-export function TaskTable({ tasks, onDelete }: TaskTableProps) {
+export function TaskTable({ tasks, onDelete, onEdit }: TaskTableProps) {
   return (
     <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
       <table className="w-full text-left">
@@ -23,7 +24,7 @@ export function TaskTable({ tasks, onDelete }: TaskTableProps) {
         </thead>
         <tbody>
           {tasks.map((task) => (
-            <TaskRow key={task.id} task={task} onDelete={onDelete} />
+            <TaskRow key={task.id} task={task} onDelete={onDelete} onEdit={onEdit} />
           ))}
         </tbody>
       </table>

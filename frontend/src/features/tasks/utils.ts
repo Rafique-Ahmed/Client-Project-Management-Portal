@@ -1,3 +1,14 @@
+import type { Task, TaskFormData } from './types';
+
+export function toTaskFormData(task: Task): TaskFormData {
+  return {
+    project_id: String(task.project_id),
+    title: task.title || '',
+    description: task.description || '',
+    status: task.status,
+    due_date: task.due_date || '',
+  };
+}
 export function taskStatusColor(status: string): string {
   switch (status) {
     case 'todo':

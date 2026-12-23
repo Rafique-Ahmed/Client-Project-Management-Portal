@@ -2,11 +2,12 @@
 
 import { useState, useCallback } from 'react';
 import { toast } from 'react-toastify';
-import { createTask, deleteTask } from '../api/taskApi';
-import type { Task, TaskCreatePayload } from '../types';
+import { createTask, updateTask, deleteTask } from '../api/taskApi';
+import type { Task, TaskCreatePayload, TaskFormData } from '../types';
 
 export function useTaskMutations(onSuccess?: () => void) {
   const [creating, setCreating] = useState(false);
+  const [updating, setUpdating] = useState(false);
   const [deleting, setDeleting] = useState(false);
 
   const handleCreate = useCallback(async (projectId: number, data: TaskCreatePayload): Promise<Task | null> => {
@@ -27,6 +28,33 @@ export function useTaskMutations(onSuccess?: () => void) {
     }
   }, [onSuccess]);
 
+const handleUpdate = useCallback(
+    async (projectId: number, id: number, data: TaskFormData): Promise<Task | null> => {
+      setUpdating(true);
+      try {
+        const response = await updateTask(projectId, id, {
+          project_id: parseInt(data.project_id, 10),
+          title: data.title,
+          description: data.description,
+          status: data.status,
+          due_date: data.due_date || null,
+        });
+        if (response.data) {
+          toast.success('Task updated successfully!');
+          onSuccess?.();
+          return response.data;
+        }
+        throw new Error(response.message || 'Failed to update task');
+      } catch (error) {
+        toast.error(error instanceof Error ? error.message : 'Failed to update task');
+        return null;
+      } finally {
+        setUpdating(false);
+      }
+    },
+    [onSuccess]
+  );
+
   const handleDelete = useCallback(async (projectId: number, id: number): Promise<boolean> => {
     if (!window.confirm('Are you sure you want to delete this task?')) return false;
     setDeleting(true);
@@ -43,5 +71,5 @@ export function useTaskMutations(onSuccess?: () => void) {
     }
   }, [onSuccess]);
 
-  return { handleCreate, handleDelete, creating, deleting };
+  return { handleCreate, handleUpdate, handleDelete, creating, updating, deleting };
 }

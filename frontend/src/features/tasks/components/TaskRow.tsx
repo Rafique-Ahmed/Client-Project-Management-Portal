@@ -9,9 +9,10 @@ import type { Task } from '../types';
 interface TaskRowProps {
   task: Task;
   onDelete: (id: number) => void;
+  onEdit: (task: Task) => void;
 }
 
-export function TaskRow({ task, onDelete }: TaskRowProps) {
+export function TaskRow({ task, onDelete, onEdit }: TaskRowProps) {
   return (
     <motion.tr
       initial={{ opacity: 0, x: -10 }}
@@ -35,12 +36,20 @@ export function TaskRow({ task, onDelete }: TaskRowProps) {
         <span className="text-sm text-gray-500">{task.due_date || '-'}</span>
       </td>
       <td className="px-6 py-4 whitespace-nowrap text-right">
-        <button
-          onClick={() => onDelete(task.id)}
-          className="text-red-600 hover:text-red-800 text-sm font-medium"
-        >
-          Delete
-        </button>
+        <div className="flex items-center justify-end gap-3">
+          <button
+            onClick={() => onDelete(task.id)}
+            className="text-red-600 hover:text-red-800 text-sm font-medium"
+          >
+            Delete
+          </button>
+          <button
+            onClick={() => onEdit(task)}
+            className="text-blue-600 hover:text-blue-700 text-sm font-medium"
+          >
+            Edit
+          </button>
+        </div>
       </td>
     </motion.tr>
   );

@@ -48,3 +48,9 @@ Any change to these decisions must be recorded here with:
 - New decision
 - Rationale
 - Impacted files
+
+## 8. API Documentation: Scramble with Sanctum Bearer Auth
+**Decision:** Use dedoc/scramble (v0.13.55) with `MiddlewareAuthSecurityStrategy` to auto-document API security based on `auth:sanctum` middleware. Scheme named "bearer" (type: http, scheme: bearer).
+**Rationale:** Scramble auto-generates OpenAPI docs from routes, FormRequests, and Resources. MiddlewareAuthSecurityStrategy automatically marks protected routes with a lock icon and accepts a Bearer token in the "Try it out" UI, while public routes are marked `security: []`. No manual annotations needed.
+**Config:** `backend/config/scramble.php` → `security_strategy` set to array form with `MiddlewareAuthSecurityStrategy::class` and `SecurityScheme::http('bearer')->as('bearer')`.
+**Impacted files:** `backend/config/scramble.php`, `backend/routes/api.php` (unchanged — middleware already correct).

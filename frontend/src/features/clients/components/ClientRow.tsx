@@ -7,14 +7,12 @@ import type { Client } from '../types';
 interface ClientRowProps {
   client: Client;
   onDelete: (id: number) => void;
-  editingClient?: Client | null;
-  setEditingClient: (client: Client | null) => void;
+  onEdit: (client: Client) => void;
 }
 
-export function ClientRow({ client, onDelete, editingClient, setEditingClient }: ClientRowProps) {
+export function ClientRow({ client, onDelete, onEdit }: ClientRowProps) {
   return (
     <motion.tr
-      key={client.id}
       initial={{ opacity: 0, x: -10 }}
       animate={{ opacity: 1, x: 0 }}
       exit={{ opacity: 0, x: 10 }}
@@ -42,7 +40,7 @@ export function ClientRow({ client, onDelete, editingClient, setEditingClient }:
             Delete
           </button>
           <button
-            onClick={() => setEditingClient(client)}
+            onClick={() => onEdit(client)}
             className="text-blue-600 hover:text-blue-700 text-sm font-medium"
           >
             Edit

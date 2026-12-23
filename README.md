@@ -107,18 +107,17 @@ php artisan serve
    ```
 
 ### Laravel OpenAPI Documentation (Scramble):
-1. Install Scramble:
-   ```bash
-   composer require dedoc/scramble
-   ```
-2. Access OpenAPI docs:
-   ```
-   http://127.0.0.1:8000/docs/api
-   ```
-3. Optional - Publish config:
-   ```bash
-   php artisan vendor:publish --tag=scramble-config
-   ```
+Scramble is installed and configured. OpenAPI docs are auto-generated from routes, FormRequests, and Resources.
+
+1. Access OpenAPI docs: http://127.0.0.1:8000/docs/api
+2. OpenAPI JSON: http://127.0.0.1:8000/docs/api.json
+3. Sanctum-protected routes show a lock icon and accept a Bearer token via "Try it out".
+   - Paste a Sanctum plain-text token (from login/register response) into the Bearer field.
+   - Public routes (`/register`, `/login`) are marked `security: []` (no auth required).
+4. Configuration: `backend/config/scramble.php`
+   - `security_strategy` uses `MiddlewareAuthSecurityStrategy` so routes under `auth:sanctum` get a `bearer` security scheme.
+   - To publish/re-publish config: `php artisan vendor:publish --tag=scramble-config`
+   - Clear cache after changes: `php artisan config:clear` (and `php artisan scramble:clear` for the docs cache).
 
 ### Seed Sample Data:
 ```bash

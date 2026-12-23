@@ -2,36 +2,58 @@
 
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { toast } from 'react-toastify';
-import { useRouter } from 'next/navigation';
 import InputField from '@/components/ui/InputField';
 import SelectField from '@/components/ui/SelectField';
 import TextareaField from '@/components/ui/TextareaField';
 import { useProjects } from '@/hooks/useProjects';
-import { createTask } from '../api/taskApi';
 import { TASK_STATUSES } from '../schemas/taskSchemas';
 import type { TaskFormData } from '../types';
 
-export function TaskForm() {
+interface TaskFormProps {
+  initialData?: Partial<TaskFormData>;
+  onSubmit: (data: TaskFormData) => Promise<void>;
+  loading?: boolean;
+  submitLabel?: string;
+  onCancel?: () => void;
+}
+
+export function TaskForm({
+  initialData,
+  onSubmit,
+  loading = false,
+  submitLabel = 'Save',
+  onCancel,
+}: TaskFormProps) {
   const [formData, setFormData] = useState<TaskFormData>({
-    project_id: '',
-    title: '',
-    description: '',
-    status: 'todo',
-    due_date: '',
+    project_id: initialData?.project_id || '',
+    title: initialData?.title || '',
+    description: initialData?.description || '',
+    status: initialData?.status || 'todo',
+    due_date: initialData?.due_date || '',
   });
   const { projects, loading: loadingProjects } = useProjects();
   const [submitting, setSubmitting] = useState(false);
-  const router = useRouter();
 
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const requested = Number(params.get('project'));
-    if (projects.length > 0 && formData.project_id === '') {
+    if (initialData) {
+      setFormData({
+        project_id: initialData.project_id || '',
+        title: initialData.title || '',
+        description: initialData.description || '',
+        status: initialData.status || 'todo',
+        due_date: initialData.due_date || '',
+      });
+    }
+  }, [initialData]);
+
+  useEffect(() => {
+    if (!initialData?.project_id && projects.length > 0 && formData.project_id === '') {
+      const params = new URLSearchParams(window.location.search);
+      const requested = Number(params.get('project'));
       const initial = projects.some((p) => p.id === requested) ? requested : projects[0].id;
       setFormData((prev) => ({ ...prev, project_id: String(initial) }));
     }
-  }, [projects, formData.project_id]);
+  }, [projects, formData.project_id, initialData?.project_id]);
 
   const handleChange = (field: keyof TaskFormData, value: string) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
@@ -40,23 +62,8 @@ export function TaskForm() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitting(true);
-    const projectId = parseInt(formData.project_id, 10);
     try {
-      const response = await createTask(projectId, {
-        project_id: projectId,
-        title: formData.title,
-        description: formData.description,
-        status: formData.status,
-        due_date: formData.due_date || null,
-      });
-      if (response.data) {
-        toast.success('Task created successfully!');
-        router.push(`/tasks?project=${projectId}`);
-      } else {
-        toast.error(response.message || 'Failed to create task');
-      }
-    } catch (error) {
-      toast.error('Failed to create task');
+      await onSubmit(formData);
     } finally {
       setSubmitting(false);
     }
@@ -66,8 +73,8 @@ export function TaskForm() {
     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="max-w-lg mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="bg-white rounded-lg shadow-lg p-8">
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-gray-900">Create Task</h1>
-          <p className="text-gray-600">Add a new task</p>
+          <h1 className="text-3xl font-bold text-gray-900">{initialData ? 'Edit Task' : 'Create Task'}</h1>
+          <p className="text-gray-600">{initialData ? 'Update task details' : 'Add a new task'}</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-6">
@@ -131,18 +138,24 @@ export function TaskForm() {
           <div className="pt-4">
             <button
               type="submit"
-              disabled={submitting || loadingProjects}
+              disabled={submitting || loading || loadingProjects}
               className="w-full py-3 px-4 bg-blue-600 text-white font-medium rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
             >
-              {submitting ? 'Creating...' : 'Create Task'}
+              {submitting || loading ? 'Saving...' : submitLabel}
             </button>
           </div>
 
-          <div className="mt-4 text-center">
-            <a href="/tasks" className="text-sm text-gray-600 hover:text-blue-600 hover:underline">
-              ← Back to Tasks List
-            </a>
-          </div>
+          {onCancel && (
+            <div className="mt-4 text-center">
+              <button
+                type="button"
+                onClick={onCancel}
+                className="text-sm text-gray-600 hover:text-blue-600 hover:underline"
+              >
+                ← Cancel
+              </button>
+            </div>
+          )}
         </form>
       </motion.div>
     </motion.div>

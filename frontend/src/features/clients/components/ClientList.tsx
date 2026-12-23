@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { pageVariants } from '@/lib/animations';
 import { toast } from 'react-toastify';
@@ -44,6 +44,11 @@ export function ClientList() {
     setShowForm(true);
   };
 
+  const initialData = useMemo(
+    () => (editingClient ? toClientFormData(editingClient) : undefined),
+    [editingClient]
+  );
+
   const handleDeleteClick = async (id: number) => {
     await handleDelete(id);
   };
@@ -75,7 +80,8 @@ export function ClientList() {
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
             <div className="bg-white rounded-lg shadow-xl max-w-lg w-full max-h-[90vh] overflow-y-auto">
               <ClientForm
-                initialData={editingClient ? toClientFormData(editingClient) : undefined}
+                key={editingClient?.id ?? 'new'}
+                initialData={initialData}
                 onSubmit={handleFormSubmit}
                 loading={creating || updating}
                 submitLabel={editingClient ? 'Update Client' : 'Create Client'}
@@ -99,8 +105,7 @@ export function ClientList() {
           <ClientTable
             clients={clients}
             onDelete={handleDeleteClick}
-            editingClient={editingClient}
-            setEditingClient={setEditingClient}
+            onEdit={handleEdit}
           />
         )}
       </motion.div>
