@@ -25,12 +25,19 @@ RUN apk add --no-cache \
         postgresql-dev \
         sqlite-dev \
         zlib-dev \
+        libxml2-dev \
+        curl-dev \
     && docker-php-ext-install \
         intl \
         pdo \
         pdo_mysql \
         pdo_sqlite \
         zip \
+        mbstring \
+        xml \
+        dom \
+        bcmath \
+        curl \
     && docker-php-ext-enable pdo_mysql
 
 # Copy Composer vendor from builder
