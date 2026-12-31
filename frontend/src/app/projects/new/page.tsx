@@ -1,3 +1,5 @@
+"use client";
+
 import { ProjectForm } from '@/features/projects/components/ProjectForm';
 import { useProjectMutations } from '@/features/projects/hooks/useProjectMutations';
 import { useRouter } from 'next/navigation';
