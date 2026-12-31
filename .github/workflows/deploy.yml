@@ -50,7 +50,7 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.3'
-          extensions: pdo_mysql, intl, zip
+          extensions: pdo_mysql, intl, zip, mbstring, xml, bcmath, curl
 
       - name: Install Composer dependencies
         run: |
@@ -61,11 +61,12 @@ jobs:
         run: |
           cd backend
           cp .env.example .env
-          sed -i 's/DB_CONNECTION=sqlite/DB_CONNECTION=mysql/' .env
-          sed -i 's/# DB_HOST=127.0.0.1/DB_HOST=127.0.0.1/' .env
-          sed -i 's/# DB_DATABASE=laravel/DB_DATABASE=portal_test/' .env
-          sed -i 's/# DB_USERNAME=root/DB_USERNAME=root/' .env
-          sed -i 's/# DB_PASSWORD=/DB_PASSWORD=/' .env
+          sed -i -E 's/^#? ?DB_CONNECTION=.*/DB_CONNECTION=mysql/' .env
+          sed -i -E 's/^#? ?DB_HOST=.*/DB_HOST=127.0.0.1/' .env
+          sed -i -E 's/^#? ?DB_PORT=.*/DB_PORT=3306/' .env
+          sed -i -E 's/^#? ?DB_DATABASE=.*/DB_DATABASE=portal_test/' .env
+          sed -i -E 's/^#? ?DB_USERNAME=.*/DB_USERNAME=root/' .env
+          sed -i -E 's/^#? ?DB_PASSWORD=.*/DB_PASSWORD=root/' .env
           php artisan key:generate --force --no-interaction
 
       - name: Run migrations
@@ -87,7 +88,7 @@ jobs:
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
 
       - name: Install dependencies
         run: |
@@ -116,11 +117,23 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Extract metadata
-        id: meta
+      - name: Lowercase image name
+        run: echo "IMAGE_NAME=${GITHUB_REPOSITORY,,}" >> $GITHUB_ENV
+
+      - name: Extract backend metadata
+        id: meta-backend
         uses: docker/metadata-action@v5
         with:
-          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-backend
+          tags: |
+            type=sha
+            type=raw,value=latest
+
+      - name: Extract frontend metadata
+        id: meta-frontend
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-frontend
           tags: |
             type=sha
             type=raw,value=latest
@@ -132,8 +145,8 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: ./backend
-          push: true
-          tags: ${{ steps.meta.outputs.tags }}-backend
+          push: ${{ github.event_name != 'pull_request' }}
+          tags: ${{ steps.meta-backend.outputs.tags }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
@@ -141,12 +154,12 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: ./frontend
-          push: true
-          tags: ${{ steps.meta.outputs.tags }}-frontend
+          push: ${{ github.event_name != 'pull_request' }}
+          tags: ${{ steps.meta-frontend.outputs.tags }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
           build-args: |
-            NEXT_PUBLIC_API_BASE_URL=${{ secrets.NEXT_PUBLIC_API_BASE_URL }}
+            NEXT_PUBLIC_API_BASE_URL=${{ secrets.NEXT_PUBLIC_API_BASE_URL || 'https://api.example.com' }}
 
   # ── Deploy to production ──
   # Manual approval: GitHub environment "production" must have required reviewers
