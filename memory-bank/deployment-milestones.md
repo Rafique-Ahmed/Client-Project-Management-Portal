@@ -29,13 +29,17 @@
 - Volumes: db_data, redis_data, backend_storage, caddy_data, caddy_config
 - Env vars referenced (not embedded): DB_*, APP_*, SANCTUM_STATEFUL_DOMAINS, NEXT_PUBLIC_API_BASE_URL, CADDY_EMAIL, DOMAIN
 
-## M6 — GitHub Actions CI/CD + GHCR push
-Status: NOT COMPLETE — requires green PR-branch CI run and GHCR `sha-*` images
+## M6 — GitHub Actions CI/CD + GHCR push ✅ COMPLETE
+Status: COMPLETE — green CI run #7, GHCR `sha-*` images confirmed
 - File: `.github/workflows/deploy.yml`
 - Jobs: lint, test-backend, test-frontend, build-and-push, deploy (placeholder stub)
 - Secrets referenced (names only): GITHUB_TOKEN, LIGHTSAIL_HOST, LIGHTSAIL_SSH_KEY, LIGHTSAIL_USER, PRODUCTION_BACKEND_ENV, PRODUCTION_FRONTEND_ENV, PRODUCTION_CADDYFILE, DB_ROOT_PASSWORD, NEXT_PUBLIC_API_BASE_URL
 - Image tags: git SHA + latest
-- Blocker: CI not yet run; no GHCR images pushed yet
+- CI run: #7, commit `6a23c85`, duration 3m 19s — all jobs green
+- GHCR images:
+  - `ghcr.io/rafique-ahmed/client-project-management-portal-backend:sha-6a23c85` and `:latest`
+  - `ghcr.io/rafique-ahmed/client-project-management-portal-frontend:sha-6a23c85` and `:latest`
+- Blocker resolved: CI green; GHCR images pushed
 
 ## M7 — Lightsail provisioning
 Status: Documented, not executed — portfolio scope (no cloud resources created)

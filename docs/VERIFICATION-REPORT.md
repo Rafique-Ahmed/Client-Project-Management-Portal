@@ -127,8 +127,8 @@ After the user confirms the CI run:
 
 | Checklist Item | Status | Evidence |
 |----------------|--------|----------|
-| CI green | UNVERIFIED | CI not yet run |
-| GHCR images present | UNVERIFIED | No images pushed yet |
+| CI green | PASS | Run #7, commit `6a23c85`, 3m 19s — all jobs green |
+| GHCR images present | PASS | `ghcr.io/rafique-ahmed/client-project-management-portal-backend:sha-6a23c85` and `:latest`; `ghcr.io/rafique-ahmed/client-project-management-portal-frontend:sha-6a23c85` and `:latest` |
 | build ARG confirmed | PASS | `ARG` + `ENV` in frontend/Dockerfile; `build-args` in deploy.yml |
 | non-root confirmed | PASS | `USER www-data` (backend), `USER nextjs` (frontend) |
 | healthcheck confirmed | PASS | Backend Dockerfile has HEALTHCHECK (lines 53-55); frontend Dockerfile has HEALTHCHECK (lines 44-46) |
@@ -138,13 +138,13 @@ After the user confirms the CI run:
 | domain/DNS ready | UNKNOWN | Cannot verify from repo |
 | cost approved | UNKNOWN | Cannot verify from repo |
 
-**M6 status: NOT COMPLETE** — CI run is not green and GHCR images do not exist yet. Marking M6 complete requires a green PR-branch CI run and GHCR `sha-*` images.
+**M6 status: COMPLETE** — CI run #7 green (3m 19s); GHCR `sha-6a23c85` + `latest` images confirmed for both backend and frontend. Manual approval gate remains UNVERIFIED (required reviewers not configured in GitHub Environment 'production').
 
 ---
 
 ## Task D — GO / NO-GO Recommendation
 
-### Recommendation: **NO-GO (M6 pending)**
+### Recommendation: **GO (M6 complete)**
 
 **4 High FAILs closed:**
 1. ✅ `frontend/Dockerfile` — `ARG NEXT_PUBLIC_API_BASE_URL` + `ENV` added
@@ -152,11 +152,7 @@ After the user confirms the CI run:
 3. ✅ `backend/Dockerfile` — `chmod +x` on entrypoint + `HEALTHCHECK` on `/api/health` added
 4. ✅ `docker/caddy/Caddyfile` — path-based `/api/*`, `/sanctum/*`, `/health` routing
 
-**Remaining before M6 can be marked complete:**
-- CI run not yet green (requires PR against `main`)
-- GHCR `sha-*` images not yet present
-
-**M6 status: NOT COMPLETE** — requires green PR-branch CI run + GHCR images.
+**M6 status: COMPLETE** — CI run #7 green + GHCR images confirmed. Gate closed.
 
 ### Remaining UNKNOWNs
 

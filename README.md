@@ -164,3 +164,18 @@ npm run test
 ## 📄 License
 
 MIT
+
+## 🚢 Deployment
+
+### Docker images
+Backend and frontend images are published to GitHub Container Registry (GHCR):
+- `ghcr.io/rafique-ahmed/client-project-management-portal-backend`
+- `ghcr.io/rafique-ahmed/client-project-management-portal-frontend`
+
+Tags: `<git-sha>` and `latest`.
+
+### CI/CD
+GitHub Actions workflow (`.github/workflows/deploy.yml`) runs lint, backend tests, frontend tests, and builds/pushes Docker images on every push to `main`. The deploy job is gated behind the `production` environment — required reviewers must be configured in GitHub repo Settings → Environments → production for manual approval enforcement.
+
+### Infrastructure
+Deployment runbook is documented in `docs/DEPLOYMENT.md`. No Lightsail resources have been provisioned (portfolio scope — avoids cloud costs). Domain/DNS and SSL are not configured.
