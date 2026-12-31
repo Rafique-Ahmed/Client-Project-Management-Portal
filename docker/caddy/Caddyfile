@@ -1,0 +1,33 @@
+{
+    email ${CADDY_EMAIL}
+}
+
+# ── Backend API (path-based, single domain) ──
+${DOMAIN}/api/* {
+    reverse_proxy backend:8000
+    header / *Strict-Transport-Security "max-age=31536000; includeSubDomains"
+    header / *X-Content-Type-Options "nosniff"
+}
+
+${DOMAIN}/sanctum/* {
+    reverse_proxy backend:8000
+    header / *Strict-Transport-Security "max-age=31536000; includeSubDomains"
+    header / *X-Content-Type-Options "nosniff"
+}
+
+${DOMAIN}/health {
+    reverse_proxy backend:8000
+}
+
+# ── Frontend (catch-all) ──
+${DOMAIN} {
+    reverse_proxy frontend:3000
+    header / *Strict-Transport-Security "max-age=31536000; includeSubDomains"
+    header / *X-Content-Type-Options "nosniff"
+}
+
+www.${DOMAIN} {
+    reverse_proxy frontend:3000
+    header / *Strict-Transport-Security "max-age=31536000; includeSubDomains"
+    header / *X-Content-Type-Options "nosniff"
+}

@@ -65,6 +65,12 @@ php artisan serve   # → http://localhost:8000
 4. Add ESLint config and expand test coverage
 5. Consider AXIOS migration for API client (per `decisions.md`)
 
+## Deployment Phase 1 — In Progress
+- M1 ✅: API URL externalized via `NEXT_PUBLIC_API_BASE_URL` env var
+- M2 ✅: `/api/health` endpoint added
+- M3–M10: Pending (Docker, CI/CD, Lightsail, monitoring, backups, security)
+- See `memory-bank/deployment-brief.md` and `memory-bank/deployment-milestones.md`
+
 **Memory Bank Reference:**
 - All conventions, decisions, and stack details are in `memory-bank/`:
   - `project-context.md` — project goals & scope

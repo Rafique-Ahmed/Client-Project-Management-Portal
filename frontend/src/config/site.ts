@@ -1,7 +1,9 @@
 export const SITE_CONFIG = {
   name: 'Client & Project Management Portal',
   description: 'Manage clients, projects, and tasks',
-  apiBaseUrl: 'http://127.0.0.1:8000/api',
+  apiBaseUrl: (typeof process !== 'undefined' && process.env.NEXT_PUBLIC_API_BASE_URL)
+    ? process.env.NEXT_PUBLIC_API_BASE_URL
+    : 'http://127.0.0.1:8000/api',
 } as const;
 
 export const NAV_ITEMS = [
